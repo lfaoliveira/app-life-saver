@@ -11,3 +11,10 @@ chezmoi = "latest"
 [tasks.setup]
 description = "Roda o setup: mise run setup -- work|personal"
 run = "python setup.py"
+
+# Só faz a pergunta: o init.ps1/init.sh instalam o UniGetUI e fazem o login do GitHub
+# quando o stdout traz CONFIRMADO (recusar, ou rodar sem terminal, não imprime nada).
+[tasks.uniget]
+description = "Pergunta se instala o UniGetUI e entra no GitHub (backups na nuvem)"
+confirm = "Instalar o UniGetUI e entrar no GitHub agora (backups na nuvem)?"
+run = "echo CONFIRMADO"

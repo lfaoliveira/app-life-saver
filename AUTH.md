@@ -4,6 +4,7 @@ Este documento lista todas as contas, credenciais e tokens recomendados para uti
 
 ## Checklist Rápido (O que pode ser automatizado)
 - [ ] GitHub + SSH + PAT
+- [ ] GitHub da conta usada nos backups do UniGetUI (device flow)
 - [ ] OpenRouter (chaves)
 - [ ] Cloud Provider Tokens (AWS, Azure, GCP, etc)
 - [ ] Beekeeper Studio (conexões)

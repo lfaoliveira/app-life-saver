@@ -1,46 +1,103 @@
-# IDs do winget (procure em https://winget.run ou com `winget search`).
+# Estrutura: sistema operacional -> perfil. Cada pacote diz o seu gerenciador:
+#   packages = [{ app = "Mozilla.Firefox", manager = "winget" }]
+# Windows: winget. Linux (Debian/Ubuntu): apt, flatpak (Flathub) e github-deb (app = "owner/repo").
 # "work" é sempre instalado; "personal" é somado no perfil personal.
 
-work = [
+[windows.work]
+packages = [
     # Browsers
-    "Brave.Brave",
-    "Mozilla.Firefox.DeveloperEdition",
+    { app = "Brave.Brave", manager = "winget" },
+    { app = "Zen-Team.Zen-Browser", manager = "winget" },
     # IDE
-    "Microsoft.VisualStudioCode",
-    "JetBrains.IntelliJIDEA",
-    "Git.Git",
+    { app = "Microsoft.VisualStudioCode", manager = "winget" },
+    { app = "JetBrains.IntelliJIDEA", manager = "winget" },
+    { app = "Git.Git", manager = "winget" },
     # API e Dados
-    "Bruno.Bruno",
-    "Postman.Postman",
-    "beekeeper-studio.beekeeper-studio",
+    { app = "Bruno.Bruno", manager = "winget" },
+    { app = "Postman.Postman", manager = "winget" },
+    { app = "beekeeper-studio.beekeeper-studio", manager = "winget" },
     # Infra
-    "Docker.DockerDesktop",
-    "Amazon.AWSCLI",
+    { app = "Docker.DockerDesktop", manager = "winget" },
+    { app = "Amazon.AWSCLI", manager = "winget" },
     # Documentacao e produtividade
-    "Obsidian.Obsidian",
-    "xanderfrangos.twinkletray",
-    "RARLab.WinRAR",
-    "KeePassXCTeam.KeePassXC",
+    { app = "Obsidian.Obsidian", manager = "winget" },
+    { app = "xanderfrangos.twinkletray", manager = "winget" },
+    { app = "RARLab.WinRAR", manager = "winget" },
+    { app = "KeePassXCTeam.KeePassXC", manager = "winget" },
     # IA
-    "Anthropic.Claude",
-    "Anomaly.OpenCode.Desktop",
-    #            "FxSound.FxSound",
+    { app = "Anthropic.Claude", manager = "winget" },
+    { app = "Anomaly.OpenCode.Desktop", manager = "winget" },
+]
+[windows.personal]
+packages = [
+    # Jogo
+    { app = "Valve.Steam", manager = "winget" },
+    { app = "EpicGames.EpicGamesLauncher", manager = "winget" },
+    { app = "Microsoft.VCRedist.2010.x64", manager = "winget" },
+    { app = "Microsoft.VCRedist.2012.x86", manager = "winget" },
+    { app = "Microsoft.VCRedist.2013.x64", manager = "winget" },
+    { app = "Microsoft.VCRedist.2015+.x86", manager = "winget" },
+    { app = "Guru3D.Afterburner", manager = "winget" },
+    { app = "HydraLauncher.Hydra", manager = "winget" },
+    # Util
+    { app = "VideoLAN.VLC", manager = "winget" },
+    { app = "Google.GoogleDrive", manager = "winget" },
+    { app = "Spotify.Spotify", manager = "winget" },
+    # Resto
+    { app = "Discord.Discord", manager = "winget" },
+    { app = "qBittorrent.qBittorrent", manager = "winget" },
 ]
 
-personal = [
-    # Jogo
-    "Valve.Steam",
-    "EpicGames.EpicGamesLauncher",
-    "Microsoft.VCRedist.2010.x64",
-    "Microsoft.VCRedist.2012.x86",
-    "Microsoft.VCRedist.2013.x64",
-    "Microsoft.VCRedist.2015+.x86",
-    "Guru3D.Afterburner",
-    # Util
-    "VideoLAN.VLC",
-    "Google.GoogleDrive",
-    "Spotify.Spotify",
-    # Resto
-    "Discord.Discord",
-    "qBittorrent.qBittorrent",
+[linux.work]
+packages = [
+    # ===== Debian/Ubuntu (apt-get). Ubuntu: troque firefox-esr por firefox =====
+    # Base (mise, build tools and CLIs)
+    { app = "git", manager = "apt" },
+    { app = "flatpak", manager = "apt" },
+    { app = "curl", manager = "apt" },
+    { app = "wget", manager = "apt" },
+    { app = "unzip", manager = "apt" },
+    { app = "xz-utils", manager = "apt" },
+    { app = "ca-certificates", manager = "apt" },
+    { app = "build-essential", manager = "apt" },
+    { app = "python3", manager = "apt" },
+    { app = "python3-pip", manager = "apt" },
+    { app = "python3-venv", manager = "apt" },
+    { app = "jq", manager = "apt" },
+    { app = "ripgrep", manager = "apt" },
+    { app = "fd-find", manager = "apt" },
+    { app = "fzf", manager = "apt" },
+    { app = "tmux", manager = "apt" },
+    { app = "htop", manager = "apt" },
+    # Infrastructure
+    { app = "docker.io", manager = "apt" },
+    { app = "docker-compose", manager = "apt" },
+    { app = "awscli", manager = "apt" },
+    # Documentation and productivity
+    { app = "keepassxc", manager = "apt" },
+    # ===== Flathub: o que não está nos repositórios das distros =====
+    # Browsers
+    { app = "com.brave.Browser", manager = "flatpak" },
+    { app = "app.zen_browser.zen", manager = "flatpak" },
+    # IDE / API clients
+    { app = "com.jetbrains.IntelliJ-IDEA-Community", manager = "flatpak" },
+    { app = "com.usebruno.Bruno", manager = "flatpak" },
+    { app = "com.getpostman.Postman", manager = "flatpak" },
+    # Documentation and productivity
+    { app = "md.obsidian.Obsidian", manager = "flatpak" },
+]
+[linux.personal]
+packages = [
+    # ===== Debian/Ubuntu (apt-get) =====
+    { app = "vlc", manager = "apt" },
+    { app = "qbittorrent", manager = "apt" },
+    { app = "steam-installer", manager = "apt" },
+    { app = "hardinfo", manager = "apt" },
+    # ===== Flathub =====
+    { app = "com.spotify.Client", manager = "flatpak" },
+    { app = "com.discordapp.Discord", manager = "flatpak" },
+    { app = "com.heroicgameslauncher.hgl", manager = "flatpak" },
+    # ===== Releases do GitHub (.deb da última versão) =====
+    # Hydra Launcher: não está nos repositórios nem no Flathub
+    { app = "hydralauncher/hydra", manager = "github-deb" },
 ]

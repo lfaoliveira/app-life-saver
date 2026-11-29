@@ -41,3 +41,5 @@ $RECYCLE.BIN/
 bin/
 obj/
 dist/
+.ruff_cache
+__pycache*
